@@ -1,0 +1,309 @@
+# お知らせ管理API
+
+お知らせ管理APIは以下のメソッドを提供します。
+
+* [getNewsListメソッド](#getnewslistメソッド)
+* [getSegmentNewsListメソッド](#getsegmentnewslistメソッド)
+* [getReleasedNewsListメソッド](#getreleasednewslistメソッド)
+* [getReleasedSegmentNewsListメソッド](#getreleasedsegmentnewslistメソッド)
+* [getNewsメソッド](#getnewsメソッド)
+* [getNewsReadHistoryListメソッド](#getnewsreadhistorylistメソッド)
+* [getNewsReadHistoryメソッド](#getnewsreadhistoryメソッド)
+* [registNewsReadHistoryメソッド](#registnewsreadhistoryメソッド)
+
+## getNewsListメソッド
+
+全てのお知らせ情報を、リストで複数件取得します。
+
+検索条件およびソート条件を指定して取得することも可能です。
+
+```js
+RKZClient.getNewsList(limit, searchConditions, sortConditions, success, error);
+```
+
+* **limit**: `Number` 取得件数
+
+    取得件数の上限値を指定します。
+
+    nullを指定すると、全件数取得します。
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(datas) {
+        // 成功時の処理
+    }
+    ```
+
+    - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getSegmentNewsListメソッド
+
+セグメント(条件絞り込み)配信されたお知らせ情報を、リストで複数件取得します。
+
+検索条件およびソート条件を指定して取得することも可能です。
+
+```js
+RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, success, error);
+```
+
+* **limit**: `Number` 取得件数
+
+    取得件数の上限値を指定します。
+
+    nullを指定すると、全件数取得します。
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+    セグメント配信を取得するユーザーのアクセストークンを指定します。
+
+* **onlyMatchSegment**: `Boolean` セグメント配信のみ取得有無 (必須)
+
+    <dl>
+      <dt>true</dt>
+      <dd>セグメント配信のみ返却します。</dd>
+      <dt>false</dt>
+      <dd>全てのお知らせを返却します。</dd>
+    </dl>
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(datas) {
+        // 成功時の処理
+    }
+    ```
+
+    - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getReleasedNewsListメソッド
+
+公開中のお知らせ情報のみを、リストで複数件取得します。
+
+検索条件およびソート条件を指定して取得することも可能です。
+
+```js
+RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, success, error);
+```
+
+* **limit**: `Number` 取得件数
+
+    取得件数の上限値を指定します。
+
+    nullを指定すると、全件数取得します。
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(datas) {
+        // 成功時の処理
+    }
+    ```
+
+    - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getReleasedSegmentNewsListメソッド
+
+セグメント(条件絞り込み)配信された公開中のお知らせ情報を、リストで複数件取得します。
+
+検索条件およびソート条件を指定して取得することも可能です。
+
+```js
+RKZClient.getReleasedSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, success, error);
+```
+
+* **limit**: `Number` 取得件数
+
+    取得件数の上限値を指定します。
+
+    nullを指定すると、全件数取得します。
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+    セグメント配信を取得するユーザーのアクセストークンを指定します。
+
+* **onlyMatchSegment**: `Boolean` セグメント配信のみ取得有無 (必須)
+
+    <dl>
+      <dt>true</dt>
+      <dd>セグメント配信のみ返却します。</dd>
+      <dt>false</dt>
+      <dd>全てのお知らせを返却します。</dd>
+    </dl>
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(datas) {
+        // 成功時の処理
+    }
+    ```
+
+    - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getNewsメソッド
+
+お知らせ情報のキー情報を指定してお知らせ情報を一件取得します。
+
+```js
+RKZClient.getNews(params, success, error);
+```
+
+* **params**: `Object` お知らせキー情報オブジェクト
+
+    ```js
+    {
+        news_id: "1",
+        tenant_id: "99999"
+    }
+    ```
+
+    - **news_id** `String` お知らせID (必須)
+
+    - **tenant_id** `String` テナントID
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getNewsReadHistoryListメソッド
+
+ユーザーのお知らせ既読情報を全件取得します。
+
+```js
+RKZClient.getNewsReadHistoryList(userAccessToken, success, error);
+```
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(datas) {
+        // 成功時の処理
+    }
+    ```
+
+    - **datas**: `Array` [お知らせ既読情報オブジェクト](Objects#お知らせ既読情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getNewsReadHistoryメソッド
+
+お知らせ情報のキー情報を指定して、ユーザーのお知らせ既読情報を一件取得します。
+
+```js
+RKZClient.getNewsReadHistory(params, userAccessToken, success, error);
+```
+
+* **params**: `Object` お知らせキー情報オブジェクト
+
+    ```js
+    {
+        news_id: "1",
+        tenant_id: "99999"
+    }
+    ```
+
+    - **news_id** `String` お知らせID (必須)
+
+    - **tenant_id** `String` テナントID
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [お知らせ既読情報オブジェクト](Objects#お知らせ既読情報オブジェクト)
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## registNewsReadHistoryメソッド
+
+お知らせ既読情報の登録を行います。
+
+```js
+RKZClient.registNewsReadHistory(params, userAccessToken, success, error);
+```
+
+* **params**: `Object` お知らせ既読情報オブジェクト
+
+    既読にする対象のお知らせ情報を設定します。
+
+    ```js
+    {
+        news_id: "1",
+        tenant_id: "",
+        read_date: "2017-01-24 13:00:00+0900"
+    }
+    ```
+    - **news_id** `String` お知らせID (必須)
+    - **tenant_id** `String` テナントID
+    - **read_date** `Date` 既読日時
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(statusCode) {
+        // 成功時の処理
+    }
+    ```
+
+    - **statusCode**: `String` 正常終了のステータスコード
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
