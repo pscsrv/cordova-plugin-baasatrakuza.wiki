@@ -13,6 +13,7 @@
     - [ビーコン管理API](BeaconAPI)
     - [クーポン管理API](CouponAPI)
     - [ポイント管理API](PointAPI)
+    - [お気に入り管理API](FavoriteAPI)
 * [RKZSearchConditionクラス](RKZSearchCondition)
     - [検索条件設定API](SearchAPI)
 * [RKZSortConditionクラス](RKZSortCondition)

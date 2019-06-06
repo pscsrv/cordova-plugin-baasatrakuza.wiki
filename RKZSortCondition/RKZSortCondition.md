@@ -17,4 +17,5 @@ RKZSortConditionクラスは以下のメソッドを提供します。
 
 |API|概要|
 |:-:|:-|
-| [ソート条件設定API](SortAPI) |データを取得する時の並び順を指定するためのメソッドを提供します。<br /><br /><p>[ascメソッド](SortAPI#ascメソッド)<br />[descメソッド](SortAPI#descメソッド)</p>|
+| [ソート条件設定API](SortAPI) |データを取得する時の並び順を指定するためのメソッドを提供します。<br /><br /><p>[ascメソッド](SortAPI#ascメソッド)<br />[descメソッド](SortAPI#descメソッド)<br />[withFavoriteメソッド](SortAPI#withfavoriteメソッド)
+</p>|

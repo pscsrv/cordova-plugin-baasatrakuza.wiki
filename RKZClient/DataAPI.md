@@ -36,6 +36,23 @@ RKZClient.getDataList(objectId, searchConditions, sortConditions, success, error
 
     ソート条件を指定します。
 
+* **extensionAttrribute**:`Object`　オブジェクトデータ取得時の拡張パラメータが指定できます。(任意)
+
+    お気に入り情報を取得する場合は以下のパラメータが指定できます。
+
+    ```js
+    {
+        show_favorite: ture,
+        show_favorite_summary: ture,
+        user_access_token: "user_access_tokenXXX",
+    }
+    ```
+    - **show_favorite**: `Boolean` お気に入りのみ取得（任意）。true:お気に入りのみ
+
+    - **show_favorite_summary**: `Boolean` お気に入り集計情報取得（任意）。true:お気に入り集計情報取得
+
+    - **user_access_token**: `String` ユーザーアクセストークン（show_favorite指定時必須）。
+
 * **success**: `function` 成功時コールバック関数
 
     ```js
@@ -73,6 +90,24 @@ RKZClient.getPaginateDataList(objectId, limit, offset, searchConditions, sortCon
 * **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
 
     ソート条件を指定します。
+
+* **extensionAttrribute**:`Object`　オブジェクトデータ取得時の拡張パラメータが指定できます。(任意)
+
+    お気に入り情報を取得する場合は以下のパラメータが指定できます。
+
+    ```js
+    {
+        show_favorite: ture,
+        show_favorite_summary: ture,
+        user_access_token: "user_access_tokenXXX",
+    }
+    ```
+    - **show_favorite**: `Boolean` お気に入りのみ取得（任意）。true:お気に入りのみ
+
+    - **show_favorite_summary**: `Boolean` お気に入り集計情報取得（任意）。true:お気に入り集計情報取得
+
+    - **user_access_token**: `String` ユーザーアクセストークン（show_favorite指定時必須）。
+
 
 * **success**: `function` 成功時コールバック関数
 

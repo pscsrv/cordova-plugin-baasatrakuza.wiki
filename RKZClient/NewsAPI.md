@@ -10,6 +10,7 @@
 * [getNewsReadHistoryListメソッド](#getnewsreadhistorylistメソッド)
 * [getNewsReadHistoryメソッド](#getnewsreadhistoryメソッド)
 * [registNewsReadHistoryメソッド](#registnewsreadhistoryメソッド)
+* [readNewsメソッド](#readnewsメソッド)
 
 ## getNewsListメソッド
 
@@ -18,7 +19,7 @@
 検索条件およびソート条件を指定して取得することも可能です。
 
 ```js
-RKZClient.getNewsList(limit, searchConditions, sortConditions, success, error);
+RKZClient.getNewsList(limit, searchConditions, sortConditions, extensionAttrribute, success, error);
 ```
 
 * **limit**: `Number` 取得件数
@@ -34,6 +35,17 @@ RKZClient.getNewsList(limit, searchConditions, sortConditions, success, error);
 * **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
 
     ソート条件を指定します。
+
+* **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -54,7 +66,7 @@ RKZClient.getNewsList(limit, searchConditions, sortConditions, success, error);
 検索条件およびソート条件を指定して取得することも可能です。
 
 ```js
-RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, success, error);
+RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, extensionAttribute, success, error);
 ```
 
 * **limit**: `Number` 取得件数
@@ -83,6 +95,17 @@ RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchCon
 * **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
 
     ソート条件を指定します。
+
+* **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -103,7 +126,7 @@ RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchCon
 検索条件およびソート条件を指定して取得することも可能です。
 
 ```js
-RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, success, error);
+RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, extensionAttribute, success, error);
 ```
 
 * **limit**: `Number` 取得件数
@@ -119,6 +142,17 @@ RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, success, 
 * **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
 
     ソート条件を指定します。
+
+* **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -139,7 +173,7 @@ RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, success, 
 検索条件およびソート条件を指定して取得することも可能です。
 
 ```js
-RKZClient.getReleasedSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, success, error);
+RKZClient.getReleasedSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, extensionAttribute, success, error);
 ```
 
 * **limit**: `Number` 取得件数
@@ -168,6 +202,17 @@ RKZClient.getReleasedSegmentNewsList(limit, userAccessToken, onlyMatchSegment, s
 * **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
 
     ソート条件を指定します。
+
+* **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -218,6 +263,8 @@ RKZClient.getNews(params, success, error);
 
 ユーザーのお知らせ既読情報を全件取得します。
 
+:warning:registNewsReadHistoryメソッドで登録したお知らせ既読情報のみ取得可能です。readNewsメソッドで登録したお知らせ既読情報は取得できません。
+
 ```js
 RKZClient.getNewsReadHistoryList(userAccessToken, success, error);
 ```
@@ -239,6 +286,8 @@ RKZClient.getNewsReadHistoryList(userAccessToken, success, error);
 ## getNewsReadHistoryメソッド
 
 お知らせ情報のキー情報を指定して、ユーザーのお知らせ既読情報を一件取得します。
+
+:warning:registNewsReadHistoryメソッドで登録したお知らせ既読情報のみ取得可能です。readNewsメソッドで登録したお知らせ既読情報は取得できません。
 
 ```js
 RKZClient.getNewsReadHistory(params, userAccessToken, success, error);
@@ -275,6 +324,8 @@ RKZClient.getNewsReadHistory(params, userAccessToken, success, error);
 
 お知らせ既読情報の登録を行います。
 
+:warning:本メソッドで登録したお知らせ既読情報は、getNewsReadHistoryメソッド、または、getNewsReadHistoryListメソッドで取得可能です。
+
 ```js
 RKZClient.registNewsReadHistory(params, userAccessToken, success, error);
 ```
@@ -293,6 +344,41 @@ RKZClient.registNewsReadHistory(params, userAccessToken, success, error);
     - **news_id** `String` お知らせID (必須)
     - **tenant_id** `String` テナントID
     - **read_date** `Date` 既読日時
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(statusCode) {
+        // 成功時の処理
+    }
+    ```
+
+    - **statusCode**: `String` 正常終了のステータスコード
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## readNewsメソッド
+
+お知らせ既読情報の登録を行います。
+
+:warning:本メソッドで登録したお知らせ既読情報は、getNewsListメソッド、getSegmentNewsListメソッド、getReleasedNewsListメソッド、getReleasedSegmentNewsListで、extensionAttributeのパラメータを指定することで取得可能です。
+
+```js
+RKZClient.readNews(params, userAccessToken, success, error);
+```
+
+* **params**: `Object` お知らせ既読情報オブジェクト
+
+    既読にする対象のお知らせ情報を設定します。
+
+    ```js
+    {
+        news_id: "1",
+    }
+    ```
+    - **news_id** `String` お知らせID (必須)
 
 * **userAccessToken**: `String` ユーザーアクセストークン (必須)
 

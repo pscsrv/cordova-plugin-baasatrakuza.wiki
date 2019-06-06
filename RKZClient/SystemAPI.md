@@ -50,3 +50,29 @@ RKZClient.getSystemDate(success, error);
     * **data**: `Date` システム日付
 
 * **error**: `function` [[失敗時のコールバック関数|ErrorCallback]]
+
+## setDefaultTimeoutメソッド
+
+APIのタイムアウト時間を設定します。
+
+:information_source: デフォルトのタイムアウト時間は30秒です。
+
+```js
+RKZClient.setDefaultTimeout(timeout, success, error);
+```
+* **timeout**: `Number` タイムアウト時間 (単位：秒)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+    * **data**: `Date` システム日付
+
+* **error**: `function` [[失敗時のコールバック関数|ErrorCallback]]
+
+
+
+

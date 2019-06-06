@@ -14,6 +14,12 @@
 * [likeAfterメソッド](#likeafterメソッド)
 * [likeBothメソッド](#likebothメソッド)
 * [likeOrメソッド](#likeorメソッド)
+* [withFavorite.myFavoriteメソッド](#withfavorite.myfavoriteメソッド)
+* [withFavorite.notMyFavoriteメソッド](#withfavorite.notmyfavoriteメソッド)
+* [withFavorite.allメソッド](#withfavorite.allメソッド)
+* [readedNews.alreadyReadメソッド](#readednews.alreadyreadメソッド)
+* [readedNews.nonreadメソッド](#readednews.nonreadメソッド)
+* [readedNews.allメソッド](#readednews.allメソッド)
 
 ## equalメソッド
 
@@ -179,3 +185,54 @@ RKZSearchCondition.likeOr(columnName, values);
 * **values**: `Array` 条件値(`String`)の配列
 
     条件値の要素リストを設定します。
+
+## withFavorite.myFavoriteメソッド
+
+お気に入り情報を取得する条件を設定したRKZSearchConditionオブジェクトを返します。
+[getDataList](DataAPI#getdatalistメソッド), [getPaginateDataList](DataAPI#getpaginatedatalistメソッド)にて指定できます。
+
+```js
+RKZSearchCondition.withFavorite.myFavoriteOnly();
+```
+
+## withFavorite.notMyFavoriteメソッド
+
+お気に入り以外の情報を取得する条件を設定したRKZSearchConditionオブジェクトを返します。
+[getDataList](DataAPI#getdatalistメソッド), [getPaginateDataList](DataAPI#getpaginatedatalistメソッド)にて指定できます。
+
+```js
+RKZSearchCondition.withFavorite.notMyFavorite();
+```
+
+## withFavorite.allメソッド
+
+全てのお気に入り情報を取得する条件を設定したRKZSearchConditionオブジェクトを返します。
+[getDataList](DataAPI#getdatalistメソッド), [getPaginateDataList](DataAPI#getpaginatedatalistメソッド)にて指定できます。
+
+```js
+RKZSearchCondition.withFavorite.all();
+```
+
+## readedNews.alreadyReadメソッド
+
+お知らせ既読情報を取得する条件を設定したRKZSearchConditionオブジェクトを返します。
+
+```js
+RKZSearchCondition.readedNews.alreadyRead();
+```
+
+## readedNews.nonreadメソッド
+
+お知らせ未読情報を取得する条件を設定したRKZSearchConditionオブジェクトを返します。
+
+```js
+RKZSearchCondition.readedNews.nonread();
+```
+
+## readedNews.allメソッド
+
+全てのお知らせ情報を取得する条件を設定したRKZSearchConditionオブジェクトを返します。
+
+```js
+RKZSearchCondition.readedNews.all();
+```
