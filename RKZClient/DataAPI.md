@@ -38,20 +38,33 @@ RKZClient.getDataList(objectId, searchConditions, sortConditions, success, error
 
 * **extensionAttrribute**:`Object`　オブジェクトデータ取得時の拡張パラメータが指定できます。(任意)
 
-    お気に入り情報を取得する場合は以下のパラメータが指定できます。
+    お気に入りとして登録された内容を取得する場合は、以下のパラメータを指定します。
 
     ```js
     {
-        show_favorite: ture,
-        show_favorite_summary: ture,
         user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
     }
     ```
-    - **show_favorite**: `Boolean` お気に入りのみ取得（任意）。true:お気に入りのみ
+    - **user_access_token**: `String`
 
-    - **show_favorite_summary**: `Boolean` お気に入り集計情報取得（任意）。true:お気に入り集計情報取得
+        + `extensionAttribute`の`show_favorite`パラメータを指定する場合  
+        + `searchCondition`の`withFavorite`条件を指定する場合  
 
-    - **user_access_token**: `String` ユーザーアクセストークン（show_favorite指定時必須）。
+        は、必ず指定します。
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。  
+        `show_favorite`引数をした場合のオブジェクトデータの取得結果は、オブジェクトデータ情報オブジェクトの[登録されたお気に入り情報付きオブジェクトデータについて](Objects#登録されたお気に入り情報付きオブジェクトデータについて)の形式で格納されます。
+
+    - **show_favorite_summary**: `Boolean`
+
+        オブジェクトデータをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。  
+        `show_favorite_summary`引数をした場合のオブジェクトデータの取得結果は、オブジェクトデータ情報オブジェクトの[登録されたお気に入り情報付きオブジェクトデータについて](Objects#登録されたお気に入り情報付きオブジェクトデータについて)の形式で格納されます。
+
+    :information_source: オブジェクトデータのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -93,21 +106,33 @@ RKZClient.getPaginateDataList(objectId, limit, offset, searchConditions, sortCon
 
 * **extensionAttrribute**:`Object`　オブジェクトデータ取得時の拡張パラメータが指定できます。(任意)
 
-    お気に入り情報を取得する場合は以下のパラメータが指定できます。
+    お気に入りとして登録された内容を取得する場合は、以下のパラメータを指定します。
 
     ```js
     {
-        show_favorite: ture,
-        show_favorite_summary: ture,
         user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
     }
     ```
-    - **show_favorite**: `Boolean` お気に入りのみ取得（任意）。true:お気に入りのみ
+    - **user_access_token**: `String`
 
-    - **show_favorite_summary**: `Boolean` お気に入り集計情報取得（任意）。true:お気に入り集計情報取得
+        + `extensionAttribute`の`show_favorite`パラメータを指定する場合  
+        + `searchCondition`の`withFavorite`条件を指定する場合  
 
-    - **user_access_token**: `String` ユーザーアクセストークン（show_favorite指定時必須）。
+        は、必ず指定します。
 
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。  
+        `show_favorite`引数をした場合のオブジェクトデータの取得結果は、オブジェクトデータ情報オブジェクトの[登録されたお気に入り情報付きオブジェクトデータについて](Objects#登録されたお気に入り情報付きオブジェクトデータについて)の形式で格納されます。
+
+    - **show_favorite_summary**: `Boolean`
+
+        オブジェクトデータをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。  
+        `show_favorite_summary`引数をした場合のオブジェクトデータの取得結果は、オブジェクトデータ情報オブジェクトの[登録されたお気に入り情報付きオブジェクトデータについて](Objects#登録されたお気に入り情報付きオブジェクトデータについて)の形式で格納されます。
+
+    :information_source: オブジェクトデータのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
 
 * **success**: `function` 成功時コールバック関数
 

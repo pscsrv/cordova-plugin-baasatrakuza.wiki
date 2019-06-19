@@ -7,10 +7,26 @@
 * [getReleasedNewsListメソッド](#getreleasednewslistメソッド)
 * [getReleasedSegmentNewsListメソッド](#getreleasedsegmentnewslistメソッド)
 * [getNewsメソッド](#getnewsメソッド)
+* [readNewsメソッド](#readnewsメソッド)
+
+以下のAPIはv1.2.0以降で、非推奨となりました。
+
 * [getNewsReadHistoryListメソッド](#getnewsreadhistorylistメソッド)
 * [getNewsReadHistoryメソッド](#getnewsreadhistoryメソッド)
 * [registNewsReadHistoryメソッド](#registnewsreadhistoryメソッド)
-* [readNewsメソッド](#readnewsメソッド)
+
+:information_source: v1.2.0より、お知らせの未読・既読情報の登録方法に新方式である`readNews`が加わりました。`readNews`で既読を登録すると、BaaS@rakuzaの管理者機能のお知らせ一覧にてお知らせの既読件数が管理できるようになります。  
+
+:warning: v1.2.0より前の`registNewsReadHistory`は、v1.2.0との互換性はありません。そのため`registNewsReadHistory`を使って既読の登録を行なっている場合は、管理者機能のお知らせ一覧にお知らせの既読件数は表示されません。  
+また、`registNewsReadHistory`を使用していたアプリケーションを、新方式の`readNews`に修正した場合、今までの既読情報は引き継がれないため、全てのお知らせ情報が未読状態として扱われます。
+
+:warning: v1.2.0にて追加された`readNews`にてお知らせの既読を登録した場合、既読か未読かの状態を取得するのは、`getNewsList`、`getSegmentNewsList`、`getReleasedNewsList`、`getReleasedSegmentNewsList`にて取得します。  
+`getNewsReadHistoryList`、`getNewsReadHistory`では既読情報の取得は行えず、v1.2.0より前の`registNewsReadHistory`メソッドで登録した場合のみ`getNewsReadHistoryList`、`getNewsReadHistory`メソッドで既読情報が取得できます。
+
+|既読登録API|既読情報の取得メソッド|
+|:--:|:--:|
+|registNewsReadHistory|getNewsReadHistoryList<br />getNewsReadHistory|
+|readNews|getNewsList<br />getSegmentNewsList<br />getReleasedNewsList<br />getReleasedSegmentNewsList|
 
 ## getNewsListメソッド
 
@@ -38,14 +54,14 @@ RKZClient.getNewsList(limit, searchConditions, sortConditions, extensionAttrribu
 
 * **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
 
-    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。
 
     ```js
     {
         user_access_token: "user_access_tokenXXX",
     }
     ```
-    - **user_access_token**: `String` ユーザーアクセストークン。
+    - **user_access_token**: `String` ユーザーアクセストークン(必須)
 
 * **success**: `function` 成功時コールバック関数
 

@@ -81,7 +81,7 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
 }
 ```
 
-#### 関連オブジェクト付き汎用データについて
+#### 関連オブジェクト付きオブジェクトデータについて
 
 関連オブジェクト付きのデータ抽出API(`getDataWithRelationObjects`,`getDataListWithRelationObject`,`getPaginateDataListWithRelationObject`,`getDataWithLocation`,`getDataListWithLocation`,`getPaginateDataListWithLocation`)を呼び出した場合、`attributes`フィールドの中に **{関連付けされたフィールド名}_objects** という項目が作成され、関連付けしたオブジェクト情報が格納されます。
 
@@ -128,6 +128,65 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
     }
 }
 ```
+
+#### 登録されたお気に入り情報付きオブジェクトデータについて
+
+API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](DataAPI#getpaginatedatalistメソッド)' )を呼び出す際に、`extensionAttributet`パラメータを指定すると、`attributes`フィールドの中に **sys_favorite** という項目が作成され、
+
++ 呼び出したユーザーがお気に入り登録しているかの状態
+    + **is_favorite** お気に入り登録をしたかどうかの状態(`"0"`:未登録、`"1"`:登録)
+    + **favorite_date** `is_favorite`が`"1"`の時、お気に入りを登録した日時が格納される
++ 該当のオブジェクトデータにお気に入り登録されている件数
+
+が格納されます。
+
+**例) お気に入りに登録したsample情報を取得した場合の抽出結果です。**
+
+```js
+[{
+    object_id: "sample",
+    sort_no: 1,
+    code: "0001",
+    name: "サンプル1",
+    short_name: null,
+    not_use_flg: false,
+    sys_insert_date: "2019-06-07 12:00:00+0900",
+    sys_update_date: "2019-06-07 12:00:00+0900",
+    attributes: {
+        sys_favorite: {
+            is_favorite: "1",
+            favorite_date: "2019-06-07 12:00:00"
+        },
+        sys_favorite_sum: {
+            favorite_count: "3"
+        }
+    }
+},
+{
+    object_id: "sample",
+    sort_no: 2,
+    code: "0002",
+    name: "サンプル2",
+    short_name: null,
+    not_use_flg: false,
+    sys_insert_date: "2019-06-07 12:00:00+0900",
+    sys_update_date: "2019-06-07 12:00:00+0900",
+    attributes: {
+        sys_favorite: {
+            is_favorite: "0",
+            favorite_date: null
+        },
+        sys_favorite_sum: {
+            favorite_count: "0"
+        }
+    }
+}]
+```
+
+お気に入り登録がされていないオブジェクトデータの場合、`is_favorite`は`"0"`、`favorite_date`は`null`が格納されます。
+お気に入り登録がされているオブジェクトデータの場合、`is_favorite`は`"1"`、`favorite_date`はお気に入り登録した日時が格納されます。
+
+`favorite_count`にお気に入り登録件数が格納されます。
 
 ## ページング情報オブジェクト
 
@@ -275,6 +334,7 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
 |photo|`String`|画像URL|
 |url|`String`|詳細URL|
 |date|`Date`|作成日付|
+|attributes|`Object`|[汎用データプロパティ](#汎用データプロパティについて)|
 
 ```js
 {
@@ -292,9 +352,16 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
     genre_name: "(サンプル)",
     photo: "https://cloud.raku-za.jp/apps/sample/Image/users/1_45_37_1485103181107.png",
     url: "http://www.raku-za.jp/baas/",
-    date: "2017-01-20 00:00:00+0900"
+    date: "2017-01-20 00:00:00+0900",
+    attributes: {
+        readed_flg: "1",
+        readed_dte: "2019-06-04 12:34:56"
+    }
 }
 ```
+
+お知らせが未読状態の場合、`readed_flg`は`"0"`、`readed_dte`は`null`が格納されます。  
+お知らせが既読状態の場合、`readed_flg`は`"1"`、`readed_dte`は既読登録した日時が格納されます。  
 
 ## お知らせ既読情報オブジェクト
 
@@ -313,6 +380,8 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
     read_flg: true
 }
 ```
+
+:information_source: v1.2.0より、お知らせ既読情報オブジェクトを取得する (getNewsReadHistoryListメソッド)[NewsAPI#getnewsreadhistorylistメソッド], (getNewsReadHistoryメソッド)[NewsAPI#getnewsreadhistoryメソッド] は非推奨となりました。
 
 ## ビーコン情報オブジェクト
 

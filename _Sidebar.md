@@ -1,6 +1,7 @@
 リファレンス
 
 * [HOME](Home)
+    - [リリースノート](ReleaseNote)
     - [インストール方法](Install)
 * [RKZClientクラス](RKZClient)
     - [システムAPI](SystemAPI)
@@ -22,3 +23,4 @@
     - [ファイルタイプ指定API](FileTypeAPI)
 * [失敗時のコールバック関数](ErrorCallback)
 * [各種情報オブジェクト](Objects)
+* [エラーコード一覧](ErrorCode)

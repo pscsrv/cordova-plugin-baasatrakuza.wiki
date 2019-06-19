@@ -5,6 +5,8 @@
 * [addFavoriteToObjectDataメソッド](#addfavoritetoobjectdataメソッド)
 * [deleteFavoriteToObjectDataメソッド](#deletefavoritetoobjectdataメソッド)
 
+:information_source: お気に入り登録をした結果を取得する場合は、[getDataListメソッド](DataAPI#getdatalistメソッド)、[getPaginateDataListメソッド](DataAPI#getpaginatedatalistメソッド)で取得することができます。
+
 ## addFavoriteToObjectDataメソッド
 
 指定したオブジェクトデータをお気に入りとして登録します。

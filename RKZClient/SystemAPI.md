@@ -4,7 +4,7 @@
 
 * [setTenantKeyメソッド](#settenantkeyメソッド)
 * [getSystemDateメソッド](#getsystemdateメソッド)
-
+* [setDefaultTimeoutメソッド](#setdefaulttimeoutメソッド)
 
 ## setTenantKeyメソッド
 
@@ -55,7 +55,10 @@ RKZClient.getSystemDate(success, error);
 
 APIのタイムアウト時間を設定します。
 
-:information_source: デフォルトのタイムアウト時間は30秒です。
+:warning: デフォルトのタイムアウト時間はプラットフォームに依存します。
+
+> :information_source: iOSでのデフォルトのタイムアウト時間は60秒です。  
+> :information_source: Androidのデフォルトのタイムアウト時間は300秒です。
 
 ```js
 RKZClient.setDefaultTimeout(timeout, success, error);
@@ -65,11 +68,10 @@ RKZClient.setDefaultTimeout(timeout, success, error);
 * **success**: `function` 成功時コールバック関数
 
     ```js
-    function(data) {
+    function() {
         // 成功時の処理
     }
     ```
-    * **data**: `Date` システム日付
 
 * **error**: `function` [[失敗時のコールバック関数|ErrorCallback]]
 
