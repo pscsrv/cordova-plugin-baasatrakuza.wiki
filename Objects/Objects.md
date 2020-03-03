@@ -188,6 +188,31 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
 
 `favorite_count`にお気に入り登録件数が格納されます。
 
+#### 画像フィールドについて
+
+オブジェクトデータ情報オブジェクトに画像フィールドを追加した場合、[汎用データプロパティ](#汎用データプロパティについて)に格納されて復帰されます。
+
+**例) オブジェクトデータ：photo の picture フィールドに画像を設定した状態で、getData した場合の抽出結果です。**
+
+```js
+{
+    "object_id": "photo",
+    "code": "0019",
+    "name": "20200220101719203",
+    "not_use_flg": false,
+    "short_name": "",
+    "sort_no": 17,
+    "sys_insert_date": "2020-02-20 10:17:19+0900",
+    "sys_update_date": "2020-03-03 17:08:08+0900",
+    "attributes": {
+        "picture_url": "https://cloud.raku-za.jp/apps/xxxxx/Image/users/4768_247_201_1583222888060.jpg",
+        "picture": "4768_247_201_1583222888060.jpg",
+        "not_edit_flg": "0",
+        "not_delete_flg": "0"
+    }
+}
+```
+
 ## ページング情報オブジェクト
 
 |プロパティ名|データ型|説明|

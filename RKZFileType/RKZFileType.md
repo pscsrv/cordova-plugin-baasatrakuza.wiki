@@ -14,4 +14,4 @@ RKZFileTypeクラスは以下のメソッドを提供します。
 
 |API|概要|
 |:-:|:-|
-| [ファイルタイプ指定API](FileTypeAPI) |BaaS@rakuzaにファイルをアップロードする際にファイルのタイプを指定するメソッドを提供します。<br /><br /><p>[pngメソッド](FileTypeAPI#pngメソッド)<br />[jpgメソッド](FileTypeAPI#jpgメソッド)</p>|
+| [ファイルタイプ指定API](FileTypeAPI) |BaaS@rakuzaにファイルをアップロードする際にファイルのタイプを指定するメソッドを提供します。<br /><br /><p>[pngメソッド](FileTypeAPI#pngメソッド)<br />[jpgメソッド](FileTypeAPI#jpgメソッド)<br />[nothing](FileTypeAPI#nothing)</p>|

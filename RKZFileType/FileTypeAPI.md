@@ -4,6 +4,7 @@
 
 * [pngメソッド](#pngメソッド)
 * [jpgメソッド](#jpgメソッド)
+* [nothing](#nothing)
 
 ## pngメソッド
 
@@ -26,3 +27,12 @@ RKZFileType.jpg(fileName, base64string)
 
 * **fileName**: `String` アップロードするファイルの名前
 * **base64string**: `String` 画像ファイルのbase64形式の文字列
+
+## nothing
+
+既に登録されているファイルを削除する際に指定します。
+
+```js
+RKZFileType.nothing
+```
+

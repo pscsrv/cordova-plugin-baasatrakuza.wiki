@@ -192,6 +192,16 @@ RKZClient.addData(data, success, error);
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
+#### :information_source: 画像ファイルを登録するには
+
+画像ファイルを登録するには、オブジェクトデータの項目定義で、画像フィールドを登録します。
+追加した画像フィールドは [オブジェクトデータ情報オブジェクトの汎用データプロパティ](Objects#オブジェクトデータ情報オブジェクト) に格納されます。
+画像フィールドに対して、 [FileType](FileTypeAPI) を設定します。
+
+```js
+objectData.attributes["image_field"] = RKZFileType.jpg("picture01", base64data);
+```
+
 ##  editDataメソッド
 
 BaaS@rakuzaに設定されているオブジェクトのデータを、コードを指定して一件更新します。
@@ -213,6 +223,16 @@ RKZClient.editData(data, success, error);
     - **statusCode**: `String` 正常終了のステータスコード
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+#### :information_source: 画像ファイルを登録するには
+
+画像ファイルを登録するには、オブジェクトデータの項目定義で、画像フィールドを登録します。
+追加した画像フィールドは [オブジェクトデータ情報オブジェクトの汎用データプロパティ](Objects#オブジェクトデータ情報オブジェクト) に格納されます。
+画像フィールドに対して、 [FileType](FileTypeAPI) を設定します。
+
+```js
+objectData.attributes["image_field"] = RKZFileType.jpg("picture01", base64data);
+```
 
 ##  deleteDataメソッド
 

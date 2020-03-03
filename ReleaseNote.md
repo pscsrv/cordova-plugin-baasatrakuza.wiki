@@ -1,3 +1,13 @@
+# v1.2.2
+
+#### オブジェクトデータの画像ファイルを管理する項目にアップロードしたファイルを、削除することができるようになりました。
+
+[FileType.nothing](FileTypeAPI#nothing) をオブジェクトデータの画像フィールドに指定すると、既にアップロードしているファイルを削除できるようになりました。
+
+```js
+objectData.attributes["image_field"] = RKZFileType.nothing;
+```
+
 # v1.2.1
 
 #### setDefaultTimeoutを使用しない場合のデフォルトタイムアウト時間を修正しました。
