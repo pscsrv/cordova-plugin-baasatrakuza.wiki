@@ -1,3 +1,21 @@
+# v1.3.0
+
+#### WKWebViewに対応しました。(iOSのみ)
+
+UIWebViewを利用している場合、以下の日程でApp Storeでアプリ申請を受け付けてくれなくなります。
+
+* 新規リリース　→**2020/04**
+* アップデート　→**2020/12**
+
+参考サイト：  
+
+* [https://developer.apple.com/news/?id=12232019b](https://developer.apple.com/news/?id=12232019b)
+* [2020年4月以降のiOSアプリ申請について](https://qiita.com/keeey/items/d591aa212992b3281458#wkwebview-%E5%AF%BE%E5%BF%9C)
+
+Ver1.3.0にて、`UIWebView` の利用を廃止し、 `WKWebView`に対応しました。  
+BaaS@rakuzaにて、iOSアプリケーションを作成する場合は、Ver1.3.0を利用して下さい。  
+また、既に公開されているアプリケーションの場合は、 [CordovaのUIWebView→WKWebView移行についてまとめ](https://qiita.com/kishisuke/items/d201790aeae2129ff2e3) を参考にして、Ver1.3.0への差し替えをお願いします。
+
 # v1.2.2
 
 #### オブジェクトデータの画像ファイルを管理する項目にアップロードしたファイルを、削除することができるようになりました。
