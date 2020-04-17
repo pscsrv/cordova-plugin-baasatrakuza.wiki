@@ -15,6 +15,9 @@
 * [getDataListWithLocationメソッド](#getdatalistwithlocationメソッド)
 * [getPaginateDataListWithLocationメソッド](#getpaginatedatalistwithlocationメソッド)
 * [getFieldDataListメソッド](#getfielddatalistメソッド)
+* [getDataFromQRCodeメソッド](#getdatafromqrcodeメソッド)
+
+---
 
 ## getDataListメソッド
 
@@ -77,6 +80,8 @@ RKZClient.getDataList(objectId, searchConditions, sortConditions, success, error
     - **datas**: `Array` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)の配列
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getPaginateDataListメソッド
 
@@ -146,6 +151,8 @@ RKZClient.getPaginateDataList(objectId, limit, offset, searchConditions, sortCon
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
+---
+
 ##  getDataメソッド
 
 BaaS@rakuzaに設定されているオブジェクトのデータを、コードを指定して一件取得します。
@@ -169,6 +176,8 @@ RKZClient.getData(objectId, code, success, error);
     - **data**: `Object` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  addDataメソッド
 
@@ -202,6 +211,8 @@ RKZClient.addData(data, success, error);
 objectData.attributes["image_field"] = RKZFileType.jpg("picture01", base64data);
 ```
 
+---
+
 ##  editDataメソッド
 
 BaaS@rakuzaに設定されているオブジェクトのデータを、コードを指定して一件更新します。
@@ -234,6 +245,8 @@ RKZClient.editData(data, success, error);
 objectData.attributes["image_field"] = RKZFileType.jpg("picture01", base64data);
 ```
 
+---
+
 ##  deleteDataメソッド
 
 BaaS@rakuzaに設定されているオブジェクトのデータを、検索条件を指定して削除します。
@@ -259,6 +272,8 @@ RKZClient.deleteData(objectId, searchConditions, success, error);
     - **deleteCount**: `Number` 削除データ件数
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getDataWithRelationObjectsメソッド
 
@@ -292,6 +307,8 @@ RKZClient.getDataWithRelationObjects(objectId, code, treeCount, success, error);
     - **data**: `Object` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getDataListWithRelationObjectsメソッド
 
@@ -333,6 +350,8 @@ RKZClient.getDataListWithRelationObjects(objectId, treeCount, searchConditions, 
     - **datas**: `Array` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)の配列
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getPaginateDataListWithRelationObjectsメソッド
 
@@ -379,6 +398,8 @@ RKZClient.getPaginateDataListWithRelationObjects(objectId, limit, offset, treeCo
     - **data**: `Object` [ページング情報オブジェクト](Objects#ページング情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getDataWithLocationメソッド
 
@@ -430,6 +451,8 @@ RKZClient.getDataWithLocation(objectId, code, location, spotFieldName, success, 
     - **data**: `Object` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getDataListWithLocationメソッド
 
@@ -487,6 +510,8 @@ RKZClient.getDataListWithLocation(objectId, location, spotFieldName, searchCondi
     - **datas**: `Array` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)の配列
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
 
 ##  getPaginateDataListWithLocationメソッド
 
@@ -553,6 +578,8 @@ RKZClient.getPaginateDataListWithLocation(objectId, limit, offset, location, spo
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
+---
+
 ##  getFieldDataListメソッド
 
 BaaS@rakuzaに設定されているオブジェクトのフィールド定義情報を、リストで取得します。
@@ -576,3 +603,34 @@ RKZClient.getFieldDataList(objectId, visibleFieldOnly, success, error);
     - **fields**: `Object` [フィールド情報オブジェクト](Objects#フィールド情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+---
+
+## getDataFromQRCodeメソッド
+
+BaaS@rakuzaに設定されているオブジェクトのデータを、QRコードの値を指定して一件取得します。
+
+```js
+RKZClient.getDataFromQRCode(qrCode, success, error);
+```
+
+* **qrCode**: `String` QRコード値 (必須)
+
+    :information_source: 読み込みできるQRコードの値は、オブジェクトデータに定義した `QRコード` フィールドで生成されたQRコードイメージからQRコードリーダーで読み込んだ時に取得できます。
+
+    :warning: オブジェクトデータに定義した `QRコード` フィールドで生成されたQRコードイメージからQRコード値を取得する処理は、各アプリケーションで個別に作成する必要があります。
+
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [オブジェクトデータ情報オブジェクト](Objects#オブジェクトデータ情報オブジェクト)
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+
