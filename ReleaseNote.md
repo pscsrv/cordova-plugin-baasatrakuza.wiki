@@ -1,4 +1,20 @@
-# v1.4.0
+## v1.5.0
+
+### 変更
+
+- [addPointメソッド](PointAPI#addpointメソッド)に渡すポイント追加日を任意に変更しました。
+
+### 修正
+
+- [RKZSearchCondition.likeOr](SearchAPI#likeorメソッド)の条件値に`Array`型以外を渡しても、失敗時のコールバックが呼び出されないバグに対応しました。
+- [addContactメソッド](ContactAPI#addcontactメソッド)に渡す`data.point`に`-1`を指定した場合、バリデーションエラーになるバグに対応しました。(iOSのみ)
+- [editUserメソッド](UserAPI#edituserメソッド)の成功時に返ってくるユーザー情報の日付項目（`birth_day`、`join_dte`）が正しく処理されていないバグに対応しました。
+- [getDataWithRelationObjectsメソッド](DataAPI#getdatawithrelationobjectsメソッド)のデータ件数が0件の場合、エラーにならないバグに対応しました。(Androidのみ)
+- [addPointメソッド](PointAPI#addpointメソッド)に渡すポイント追加日が登録されないバグに対応しました。(Androidのみ)
+- お知らせ既読・未読で絞り込む検索条件の不具合に対応しました。
+- 大量のデータを取得する際に一部のケースでパフォーマンスが極端に悪化する不具合に対応しました。(Androidのみ)
+
+## v1.4.0
 
 ### オブジェクト項目に設定したQRコードの値からオブジェクトデータを取得するAPIが追加されました。
 
@@ -8,7 +24,7 @@
 
 
 
-# v1.3.0
+## v1.3.0
 
 #### WKWebViewに対応しました。(iOSのみ)
 
@@ -26,7 +42,7 @@ Ver1.3.0にて、`UIWebView` の利用を廃止し、 `WKWebView`に対応しま
 BaaS@rakuzaにて、iOSアプリケーションを作成する場合は、Ver1.3.0を利用して下さい。  
 また、既に公開されているアプリケーションの場合は、 [CordovaのUIWebView→WKWebView移行についてまとめ](https://qiita.com/kishisuke/items/d201790aeae2129ff2e3) を参考にして、Ver1.3.0への差し替えをお願いします。
 
-# v1.2.2
+## v1.2.2
 
 #### オブジェクトデータの画像ファイルを管理する項目にアップロードしたファイルを、削除することができるようになりました。
 
@@ -36,13 +52,13 @@ BaaS@rakuzaにて、iOSアプリケーションを作成する場合は、Ver1.3
 objectData.attributes["image_field"] = RKZFileType.nothing;
 ```
 
-# v1.2.1
+## v1.2.1
 
 #### setDefaultTimeoutを使用しない場合のデフォルトタイムアウト時間を修正しました。
 
 [setDefaultTimeoutメソッド](SystemAPI#setdefaulttimeoutメソッド) のデフォルトタイムアウト値をv1.2.0より前のバージョンと同じ値に変更しました。
 
-# v1.2.0
+## v1.2.0
 
 #### Version 1.2.0 より、リリースノートが追加されました。
 

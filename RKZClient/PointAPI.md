@@ -50,7 +50,7 @@ RKZClient.addPoint(userAccessToken, point, addDate, success, error);
 
     負の値を指定することでポイントの減算も行えます。
 
-* **addDate**: `Date` ポイント追加日 (必須)
+* **addDate**: `Date` ポイント追加日
 
 * **success**: `function` 成功時コールバック関数
 
