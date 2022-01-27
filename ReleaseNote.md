@@ -1,3 +1,11 @@
+## v1.5.1
+### 変更
+- システムメンテナンスやシステム障害発生時のエラーを他のエラーと区別できるようになりました。
+
+### 修正
+- [getFieldDataListメソッド](DataAPI#getfielddatalistメソッド)、[getUserFieldDataListメソッド](UserAPI#getuserfielddatalistメソッド)、[getReleasedSegmentNewsListメソッド](NewsAPI#getreleasedsegmentnewslistメソッド)で引数を省略した場合にコールバック関数が正しく呼び出されないバグを修正しました。
+- [setTenantKeyメソッド](SystemAPI#settenantkeyメソッド)の呼び出しを最適化しました。(Androidのみ)
+
 ## v1.5.0
 
 ### 変更
