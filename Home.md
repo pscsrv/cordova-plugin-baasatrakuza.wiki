@@ -1,28 +1,25 @@
-![BaaS@rakuza](http://www.raku-za.jp/baas/images/baasatrakuza_logo.png)
+![BaaS@rakuza](https://docs.raku-za.jp/assets/img/logo.svg)
 
 # cordova-plugin-baasatrakuza
+[![npm](https://img.shields.io/npm/v/cordova-plugin-baasatrakuza.svg)](https://www.npmjs.com/package/cordova-plugin-baasatrakuza)
 
 CordovaやMonacaで開発するアプリからBaaS@rakuzaを利用するためのCordovaプラグインです。
 
 BaaS@rakuzaのご利用については [BaaS@rakuza製品サイト](http://www.raku-za.jp/baas/) をご確認ください。
 
-サポートされるBaaS@rakuzaのバージョンは以下の通りです。
+## 対応バージョン
+サポートされるBaaS@rakuzaのバージョンは[こちら](https://docs.raku-za.jp/guide/dev/requirements.html#baas-rakuza) を参照して下さい。
 
-|プラグイン バージョン|BaaS@rakuza SDK バージョン|BaaS@rakuza バージョン|
-|:-:|:-:|:-:|
-|:new: 1.5.1|2.5.1, 2.4.1|2.3.x, 2.4.x, 2.5.x|
-|1.5.0|2.5.0, 2.4.0|2.3.x, 2.4.x, 2.5.x|
-|1.4.0|2.4.0, 2.3.0|2.3.x, 2.4.x, 2.5.x|
-|1.3.0|2.3.0, 2.2.2|2.3.x, 2.4.x, 2.5.x|
-|1.2.2|2.2.2, 2.2.2|2.3.x, 2.4.x, 2.5.x|
-|1.2.1|2.2.1, 2.2.1|2.3.x, 2.4.x, 2.5.x|
-|1.2.0|2.2.0, 2.2.0|2.3.x, 2.4.x, 2.5.x|
-|1.1.2|2.1.0, 2.1.1|2.1.0, 2.2.0|
-|1.1.1|2.1.0, 2.1.1|2.1.0, 2.2.0|
-|1.1.0|2.1.0|2.1.0, 2.2.0|
-|1.0.3|2.0.0, 2.0.1|2.0.0|
-|1.0.2|2.0.0, 2.0.1|2.0.0|
-|1.0.1|2.0.0, 2.0.1|2.0.0|
-|1.0.0|2.0.0|2.0.0|
+## リリースノート
+各バージョン毎の変更履歴につきましては、[リリースノート](https://docs.raku-za.jp/release/cordova.html) を参照ください。
 
-各バージョン毎の変更履歴につきましては、[リリースノート](ReleaseNote) を参照ください。
+## インストール方法
+インストール方法は[こちら](https://docs.raku-za.jp/guide/dev/quick-start/cordova.html) を参照して下さい。
+
+## サポートプラットフォーム
+
+- Android
+- iOS
+
+## ドキュメント
+BaaS@rakuzaのドキュメントは[こちら](https://docs.raku-za.jp)を参照して下さい。

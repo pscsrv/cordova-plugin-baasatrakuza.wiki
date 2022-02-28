@@ -20,6 +20,7 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
 * [オブジェクトデータ情報オブジェクト](#オブジェクトデータ情報オブジェクト)
 * [ページング情報オブジェクト](#ページング情報オブジェクト)
 * [ユーザー情報オブジェクト](#ユーザー情報オブジェクト)
+* [ユーザー詳細情報オブジェクト](#ユーザー詳細情報オブジェクト)
 * [コンタクト情報オブジェクト](#コンタクト情報オブジェクト)
 * [お知らせ情報オブジェクト](#お知らせ情報オブジェクト)
 * [お知らせ既読情報オブジェクト](#お知らせ既読情報オブジェクト)
@@ -29,6 +30,8 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
 * [クーポン情報オブジェクト](#クーポン情報オブジェクト)
 * [マイクーポン情報オブジェクト](#マイクーポン情報オブジェクト)
 * [フィールド情報オブジェクト](#フィールド情報オブジェクト)
+* [お気に入り情報オブジェクト](#お気に入り情報オブジェクト)
+* [お気に入り集計情報オブジェクト](#お気に入り集計情報オブジェクト)
 * [エラー情報オブジェクト](#エラー情報オブジェクト)
 
 
@@ -65,6 +68,8 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
 |name|`String`|名称|
 |short_name|`String`|短縮名称|
 |sort_no|`Number`|順序|
+|sys_favorite|`Object`|[お気に入り情報オブジェクト](#お気に入り情報オブジェクト)|
+|sys_favorite_sum|`Object`|[お気に入り集計情報オブジェクト](#お気に入り集計情報オブジェクト)|
 |attributes|`Object`|[汎用データプロパティ](#汎用データプロパティについて)|
 
 ```js
@@ -131,11 +136,11 @@ BaaS@rakuzaの項目設定によって各オブジェクトのプロパティは
 
 #### 登録されたお気に入り情報付きオブジェクトデータについて
 
-API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](DataAPI#getpaginatedatalistメソッド)' )を呼び出す際に、`extensionAttributet`パラメータを指定すると、`attributes`フィールドの中に **sys_favorite** という項目が作成され、
+API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](DataAPI#getpaginatedatalistメソッド)' )を呼び出す際に、`extensionAttributet`パラメータを指定すると、**sys_favorite** という項目が作成され、
 
 + 呼び出したユーザーがお気に入り登録しているかの状態
-    + **is_favorite** お気に入り登録をしたかどうかの状態(`"0"`:未登録、`"1"`:登録)
-    + **favorite_date** `is_favorite`が`"1"`の時、お気に入りを登録した日時が格納される
+    + **is_favorite** お気に入り登録をしたかどうかの状態(`false`:未登録、`true`:登録)
+    + **favorite_date** `is_favorite`が`true`の時、お気に入りを登録した日時が格納される
 + 該当のオブジェクトデータにお気に入り登録されている件数
 
 が格納されます。
@@ -152,14 +157,12 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
     not_use_flg: false,
     sys_insert_date: "2019-06-07 12:00:00+0900",
     sys_update_date: "2019-06-07 12:00:00+0900",
-    attributes: {
-        sys_favorite: {
-            is_favorite: "1",
-            favorite_date: "2019-06-07 12:00:00"
-        },
-        sys_favorite_sum: {
-            favorite_count: "3"
-        }
+    sys_favorite: {
+        is_favorite: true,
+        favorite_date: "2019-06-07 12:00:00+0900"
+    },
+    sys_favorite_sum: {
+        favorite_count: 3
     }
 },
 {
@@ -171,22 +174,22 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
     not_use_flg: false,
     sys_insert_date: "2019-06-07 12:00:00+0900",
     sys_update_date: "2019-06-07 12:00:00+0900",
-    attributes: {
-        sys_favorite: {
-            is_favorite: "0",
-            favorite_date: null
-        },
-        sys_favorite_sum: {
-            favorite_count: "0"
-        }
+    sys_favorite: {
+        is_favorite: false,
+        favorite_date: null
+    },
+    sys_favorite_sum: {
+        favorite_count: 0
     }
 }]
 ```
 
-お気に入り登録がされていないオブジェクトデータの場合、`is_favorite`は`"0"`、`favorite_date`は`null`が格納されます。
-お気に入り登録がされているオブジェクトデータの場合、`is_favorite`は`"1"`、`favorite_date`はお気に入り登録した日時が格納されます。
+お気に入り登録がされていないオブジェクトデータの場合、`is_favorite`は`false`、`favorite_date`は`null`が格納されます。
+お気に入り登録がされているオブジェクトデータの場合、`is_favorite`は`true`、`favorite_date`はお気に入り登録した日時が格納されます。
 
 `favorite_count`にお気に入り登録件数が格納されます。
+
+:warning: v2.0.0未満では、`sys_favorite`と`sys_favorite_sum`は`attributes`フィールドの中に項目が作成されます。
 
 #### 画像フィールドについて
 
@@ -220,7 +223,7 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
 |limit|`Number`|取得条件に指定した limit 値|
 |offset|`Number`|取得条件に指定した offset 値|
 |result_cnt|`Number`|取得条件にマッチしたデータの総件数 (limit, offset は対象外)|
-|datas|`Array`|[オブジェクトデータ情報オブジェクト](#オブジェクトデータ情報オブジェクト) の配列|
+|datas|`Array<Object>`|オブジェクトの配列。ページングに対応したオブジェクト（[オブジェクトデータ情報オブジェクト](#オブジェクトデータ情報オブジェクト)、[お知らせ情報オブジェクト](#お知らせ情報オブジェクト)、[ユーザー詳細情報オブジェクト](#ユーザー詳細情報オブジェクト)）が格納されます。|
 
 ```js
 {
@@ -274,6 +277,48 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
     join_dte: "2017-01-23",
     point: 10,
     user_access_token: "",
+    attributes: {
+        add_item1: "追加項目データ１",
+        add_item2: "追加項目データ２"
+    }
+}
+```
+
+## ユーザー詳細情報オブジェクト
+
+|プロパティ名|データ型|説明|
+|---|---|---|
+|object_id|`String`|オブジェクトID|
+|id|`String`|ユーザー詳細ID|
+|code|`String`|コード|
+|sort_no|`Number`|順序|
+|object_sort_no|`Number`|並び順(オブジェクト別)|
+|user_no|`String`|顧客番号|
+|visibility|`String`|公開範囲|
+|sys_insert_date|`Date`|登録日時|
+|sys_update_date|`Date`|更新日時|
+|sys_favorite|`Object`|[お気に入り情報オブジェクト](#お気に入り情報オブジェクト)|
+|sys_favorite_sum|`Object`|[お気に入り集計情報オブジェクト](#お気に入り集計情報オブジェクト)|
+|attributes|`Object`|[汎用データプロパティ](#汎用データプロパティについて)|
+
+```js
+{
+    object_id: "sample_object",
+    id: "8bc...qg==",
+    code: "0001",
+    sort_no: 1,
+    object_sort_no: 1,
+    user_no: "APP00001",
+    visibility: "0001",
+    sys_insert_date: "2022-02-14 12:00:00+0900",
+    sys_update_date: "2022-02-14 12:00:00+0900",
+    sys_favorite: {
+        is_favorite: true,
+        favorite_date: "2022-02-14 12:00:00+0900"
+    },
+    sys_favorite_sum: {
+        favorite_count: 3
+    },
     attributes: {
         add_item1: "追加項目データ１",
         add_item2: "追加項目データ２"
@@ -359,6 +404,11 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
 |photo|`String`|画像URL|
 |url|`String`|詳細URL|
 |date|`Date`|作成日付|
+|readed_flg|`Boolean`|既読フラグ|
+|readed_dte|`Date`|既読日時|
+|is_favorite|`Boolean`|ユーザー自身がお気に入り登録している場合`true`|
+|favorite_date|`Date`|お気に入り更新日時|
+|favorite_count|`Number`|お気に入り件数|
 |attributes|`Object`|[汎用データプロパティ](#汎用データプロパティについて)|
 
 ```js
@@ -378,15 +428,18 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
     photo: "https://cloud.raku-za.jp/apps/sample/Image/users/1_45_37_1485103181107.png",
     url: "http://www.raku-za.jp/baas/",
     date: "2017-01-20 00:00:00+0900",
-    attributes: {
-        readed_flg: "1",
-        readed_dte: "2019-06-04 12:34:56"
-    }
+    readed_flg: true,
+    readed_dte: "2019-06-04 12:34:56+0900",
+    is_favorite: true,
+    favorite_date: "2019-06-07 12:00:00+0900",
+    favorite_count: 3
 }
 ```
 
-お知らせが未読状態の場合、`readed_flg`は`"0"`、`readed_dte`は`null`が格納されます。  
-お知らせが既読状態の場合、`readed_flg`は`"1"`、`readed_dte`は既読登録した日時が格納されます。  
+お知らせが未読状態の場合、`readed_flg`は`false`、`readed_dte`は`null`が格納されます。  
+お知らせが既読状態の場合、`readed_flg`は`true`、`readed_dte`は既読登録した日時が格納されます。  
+
+:warning: v2.0.0未満では、`readed_flg`と`readed_dte`は`attributes`フィールドの中に項目が作成されます。
 
 ## お知らせ既読情報オブジェクト
 
@@ -688,6 +741,32 @@ API( '[getDataList](DataAPI#getdatalistメソッド)', '[getPaginateDataList](Da
 |0043|多言語対応 画像|
 |0044|多言語対応 動画再生|
 |0045|多言語対応 URL|
+
+## お気に入り情報オブジェクト
+
+|プロパティ名|データ型|説明|
+|---|---|---|
+|is_favorite|`Boolean`|ユーザー自身がお気に入り登録している場合`true`|
+|favorite_date|`Date`|お気に入り更新日時|
+
+```js
+{
+    is_favorite: true,
+    favorite_date: "2019-06-07 12:00:00+0900"
+}
+```
+
+## お気に入り集計情報オブジェクト
+
+|プロパティ名|データ型|説明|
+|---|---|---|
+|favorite_count|`Number`|お気に入り件数|
+
+```js
+{
+    favorite_count: 3
+}
+```
 
 ## エラー情報オブジェクト
 

@@ -3,9 +3,13 @@
 お知らせ管理APIは以下のメソッドを提供します。
 
 * [getNewsListメソッド](#getnewslistメソッド)
+* [getPaginateNewsListメソッド](#getpaginatenewslistメソッド)
 * [getSegmentNewsListメソッド](#getsegmentnewslistメソッド)
+* [getPaginateSegmentNewsListメソッド](#getpaginatesegmentnewslistメソッド)
 * [getReleasedNewsListメソッド](#getreleasednewslistメソッド)
+* [getPaginateReleasedNewsListメソッド](#getpaginatereleasednewslistメソッド)
 * [getReleasedSegmentNewsListメソッド](#getreleasedsegmentnewslistメソッド)
+* [getPaginateReleasedSegmentNewsListメソッド](#getpaginatereleasedsegmentnewslistメソッド)
 * [getNewsメソッド](#getnewsメソッド)
 * [readNewsメソッド](#readnewsメソッド)
 
@@ -54,14 +58,26 @@ RKZClient.getNewsList(limit, searchConditions, sortConditions, extensionAttrribu
 
 * **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
 
-    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。
 
     ```js
     {
         user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
     }
     ```
-    - **user_access_token**: `String` ユーザーアクセストークン(必須)
+    - **user_access_token**: `String` ユーザーアクセストークン
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -72,6 +88,65 @@ RKZClient.getNewsList(limit, searchConditions, sortConditions, extensionAttrribu
     ```
 
     - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getPaginateNewsListメソッド
+
+全てのお知らせ情報を、取得する件数 (limit) と取得する開始位置 (offset) を指定して、リストの形式で複数件数取得します。
+
+検索条件およびソート条件を指定して、絞り込んだ結果にlimitとoffsetを指定することも可能です。
+
+```js
+RKZClient.getPaginateNewsList(limit, offset, searchConditions, sortConditions, extensionAttributes, success, error);
+```
+
+* **limit**: `Number` 取得する件数 (必須)
+
+* **offset**: `Number` 取得するデータの開始位置 (必須)
+
+    0〜の開始位置 (レコード位置) を指定します。
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **extensionAttributes**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [ページング情報オブジェクト](Objects#ページング情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
@@ -114,14 +189,26 @@ RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchCon
 
 * **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
 
-    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。  
 
     ```js
     {
         user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
     }
     ```
     - **user_access_token**: `String` ユーザーアクセストークン。
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -132,6 +219,78 @@ RKZClient.getSegmentNewsList(limit, userAccessToken, onlyMatchSegment, searchCon
     ```
 
     - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getPaginateSegmentNewsListメソッド
+
+セグメント(条件絞り込み)配信されたお知らせ情報を、取得する件数 (limit) と取得する開始位置 (offset) を指定して、リストの形式で複数件数取得します。
+
+検索条件およびソート条件を指定して、絞り込んだ結果にlimitとoffsetを指定することも可能です。
+
+```js
+RKZClient.getPaginateSegmentNewsList(limit, offset, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, extensionAttributes, success, error);
+```
+
+* **limit**: `Number` 取得する件数 (必須)
+
+* **offset**: `Number` 取得するデータの開始位置 (必須)
+
+    0〜の開始位置 (レコード位置) を指定します。
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+    セグメント配信を取得するユーザーのアクセストークンを指定します。
+
+* **onlyMatchSegment**: `Boolean` セグメント配信のみ取得有無 (必須)
+
+    <dl>
+      <dt>true</dt>
+      <dd>セグメント配信のみ返却します。</dd>
+      <dt>false</dt>
+      <dd>全てのお知らせを返却します。</dd>
+    </dl>
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **extensionAttributes**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [ページング情報オブジェクト](Objects#ページング情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
@@ -161,14 +320,26 @@ RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, extension
 
 * **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
 
-    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。  
 
     ```js
     {
         user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
     }
     ```
     - **user_access_token**: `String` ユーザーアクセストークン。
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -179,6 +350,65 @@ RKZClient.getReleasedNewsList(limit, searchConditions, sortConditions, extension
     ```
 
     - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getPaginateReleasedNewsListメソッド
+
+公開中のお知らせ情報のみを、取得する件数 (limit) と取得する開始位置 (offset) を指定して、リストの形式で複数件数取得します。
+
+検索条件およびソート条件を指定して、絞り込んだ結果にlimitとoffsetを指定することも可能です。
+
+```js
+RKZClient.getPaginateReleasedNewsList(limit, offset, searchConditions, sortConditions, extensionAttributes, success, error);
+```
+
+* **limit**: `Number` 取得する件数 (必須)
+
+* **offset**: `Number` 取得するデータの開始位置 (必須)
+
+    0〜の開始位置 (レコード位置) を指定します。
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **extensionAttributes**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [ページング情報オブジェクト](Objects#ページング情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
@@ -221,14 +451,26 @@ RKZClient.getReleasedSegmentNewsList(limit, userAccessToken, onlyMatchSegment, s
 
 * **extensionAttrribute**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
 
-    お知らせの未読・既読を取得する場合は以下のパラメータが指定できます。  
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。  
 
     ```js
     {
         user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
     }
     ```
     - **user_access_token**: `String` ユーザーアクセストークン。
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
 
 * **success**: `function` 成功時コールバック関数
 
@@ -239,6 +481,78 @@ RKZClient.getReleasedSegmentNewsList(limit, userAccessToken, onlyMatchSegment, s
     ```
 
     - **datas**: `Array` [お知らせ情報オブジェクト](Objects#お知らせ情報オブジェクト)の配列
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## getPaginateReleasedSegmentNewsListメソッド
+
+セグメント(条件絞り込み)配信された公開中のお知らせ情報を、取得する件数 (limit) と取得する開始位置 (offset) を指定して、リストの形式で複数件数取得します。
+
+検索条件およびソート条件を指定して、絞り込んだ結果にlimitとoffsetを指定することも可能です。
+
+```js
+RKZClient.getPaginateReleasedSegmentNewsList(limit, offset, userAccessToken, onlyMatchSegment, searchConditions, sortConditions, extensionAttributes, success, error);
+```
+
+* **limit**: `Number` 取得する件数 (必須)
+
+* **offset**: `Number` 取得するデータの開始位置 (必須)
+
+    0〜の開始位置 (レコード位置) を指定します。
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+    セグメント配信を取得するユーザーのアクセストークンを指定します。
+
+* **onlyMatchSegment**: `Boolean` セグメント配信のみ取得有無 (必須)
+
+    <dl>
+      <dt>true</dt>
+      <dd>セグメント配信のみ返却します。</dd>
+      <dt>false</dt>
+      <dd>全てのお知らせを返却します。</dd>
+    </dl>
+
+* **searchConditions**: `Array` [RKZSearchConditionオブジェクト](RKZSearchCondition)の配列
+
+    検索条件を指定します。
+
+* **sortConditions**: `Array` [RKZSortConditionオブジェクト](RKZSortCondition)の配列
+
+    ソート条件を指定します。
+
+* **extensionAttributes**:`Object`　お知らせ取得時の拡張パラメータが指定できます。(任意。パラメータ省略可能)
+
+    お知らせの未読・既読やお気に入りとして登録された内容を取得する場合は以下のパラメータが指定できます。
+
+    ```js
+    {
+        user_access_token: "user_access_tokenXXX",
+        show_favorite: ture,
+        show_favorite_summary: ture
+    }
+    ```
+    - **user_access_token**: `String` ユーザーアクセストークン
+
+    - **show_favorite**: `Boolean`
+
+        お気に入りとして登録しているかの状況を取得する場合`true`を設定します。
+
+    - **show_favorite_summary**: `Boolean`
+
+        お知らせをお気に入りとして登録したユーザーの件数を取得する場合`true`を設定します。
+
+    :information_source: お知らせのお気に入りを管理するには、[お気に入り管理API](FavoriteAPI)を参照してください。
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(data) {
+        // 成功時の処理
+    }
+    ```
+
+    - **data**: `Object` [ページング情報オブジェクト](Objects#ページング情報オブジェクト)
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 

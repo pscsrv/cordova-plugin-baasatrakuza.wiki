@@ -1,13 +1,12 @@
 リファレンス
 
 * [HOME](Home)
-    - [リリースノート](ReleaseNote)
-    - [インストール方法](Install)
 * [RKZClientクラス](RKZClient)
     - [システムAPI](SystemAPI)
     - [アプリケーション設定情報API](ApplicationAPI)
     - [データ管理API](DataAPI)
     - [ユーザー管理API](UserAPI)
+    - [ユーザー詳細管理API](UserDetailAPI)
     - [コンタクト管理API](ContactAPI)
     - [お知らせ管理API](NewsAPI)
     - [プッシュ管理API](PushAPI)
