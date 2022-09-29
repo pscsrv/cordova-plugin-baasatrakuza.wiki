@@ -8,6 +8,7 @@
 * [addDataメソッド](#adddataメソッド)
 * [editDataメソッド](#editdataメソッド)
 * [deleteDataメソッド](#deletedataメソッド)
+* [deleteAllDataメソッド](#deletealldataメソッド)
 * [getDataWithRelationObjectsメソッド](#getdatawithrelationobjectsメソッド)
 * [getDataListWithRelationObjectsメソッド](#getdatalistwithrelationobjectsメソッド)
 * [getPaginateDataListWithRelationObjectsメソッド](#getpaginatedatalistwithrelationobjectsメソッド)
@@ -274,6 +275,28 @@ RKZClient.deleteData(objectId, searchConditions, success, error);
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
 ---
+
+##  deleteAllDataメソッド
+
+BaaS@rakuzaに設定されているオブジェクトのデータを、すべて削除します。
+
+```js
+RKZClient.deleteAllData(objectId, success, error);
+```
+
+* **objectId**: `String` オブジェクトID (必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(deleteCount) {
+        // 成功時の処理
+    }
+    ```
+
+  - **deleteCount**: `Number` 削除データ件数
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
 ##  getDataWithRelationObjectsメソッド
 

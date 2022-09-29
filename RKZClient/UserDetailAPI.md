@@ -8,6 +8,7 @@
 * [addUserDetailメソッド](#adduserdetailメソッド)
 * [editUserDetailメソッド](#edituserdetailメソッド)
 * [deleteUserDetailメソッド](#deleteuserdetailメソッド)
+* [deleteAllUserDetailメソッド](#deletealluserdetailメソッド)
 * [getSharedUserDetailListメソッド](#getshareduserdetaillistメソッド)
 * [getPaginateSharedUserDetailListメソッド](#getpaginateshareduserdetaillistメソッド)
 * [getSharedUserDetailメソッド](#getshareduserdetailメソッド)
@@ -254,6 +255,30 @@ RKZClient.deleteUserDetail(objectId, userAccessToken, searchConditions, success,
     ```
 
     - **deleteCount**: `Number` 削除データ件数
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## deleteAllUserDetailメソッド
+
+BaaS@rakuzaに設定されているユーザー詳細を、すべて削除します。
+
+```js
+RKZClient.deleteAllUserDetail(objectId, userAccessToken, success, error);
+```
+
+* **objectId**: `String` オブジェクトID (必須)
+
+* **userAccessToken**: `String` ユーザーアクセストークン (必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(deleteCount) {
+        // 成功時の処理
+    }
+    ```
+
+  - **deleteCount**: `Number` 削除データ件数
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
 
