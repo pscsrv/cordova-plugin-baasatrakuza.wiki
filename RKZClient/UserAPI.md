@@ -6,6 +6,7 @@
 * [getUserメソッド](#getuserメソッド)
 * [editUserメソッド](#edituserメソッド)
 * [editPasswordメソッド](#editpasswordメソッド)
+* [deleteUserメソッド](#deleteUserメソッド)
 * [registModelChangeCodeメソッド](#registmodelchangecodeメソッド)
 * [authModelChangeメソッド](#authmodelchangeメソッド)
 * [userAuthメソッド](#userauthメソッド)
@@ -123,6 +124,29 @@ RKZClient.editPassword(userAccessToken, nowPassword, newPassword, success, error
     - **statusCode**: `String` 正常終了のステータスコード
 
 * **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## deleteUserメソッド
+
+ユーザー情報を削除します。
+
+```js
+RKZClient.deleteUser(userAccessToken, success, error);
+```
+
+* **userAccessToken**: `String` ユーザーアクセストークン （必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(statusCode) {
+        // 成功時の処理
+    }
+    ```
+
+    - **statusCode**: `String` 正常終了のステータスコード
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
 
 ## registModelChangeCodeメソッド
 

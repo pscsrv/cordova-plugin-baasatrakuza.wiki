@@ -7,6 +7,8 @@
 
 * [clearPushDeviceTokenメソッド](#clearpushdevicetokenメソッド)
 
+* [openPushメソッド](#openPushメソッド)
+
 ## registPushDeviceTokenメソッド
 
 プッシュデバイストークンを登録します。
@@ -44,6 +46,30 @@ RKZClient.clearPushDeviceToken(userAccessToken, success, error);
 ```
 
 * **userAccessToken**: `String` ユーザーアクセストークン （必須)
+
+* **success**: `function` 成功時コールバック関数
+
+    ```js
+    function(statusCode) {
+        // 成功時の処理
+    }
+    ```
+
+    - **statusCode**: `String` 正常終了のステータスコード
+
+* **error**: `function` [失敗時のコールバック関数](ErrorCallback)
+
+## openPushメソッド
+
+開封率を計測します。
+
+```js
+RKZClient.openPush(userAccessToken, pushNo, success, error);
+```
+
+* **userAccessToken**: `String` ユーザーアクセストークン （必須)
+
+* **pushNo**: `Number` プッシュ番号 （必須)
 
 * **success**: `function` 成功時コールバック関数
 
